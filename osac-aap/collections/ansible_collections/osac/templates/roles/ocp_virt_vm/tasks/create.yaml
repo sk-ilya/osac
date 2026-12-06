@@ -53,6 +53,18 @@
           VM target namespace '{{ compute_instance_target_namespace }}' does not exist
           on the target cluster.
 
+- name: Use L2 bridge for a primary user-defined network
+  ansible.builtin.set_fact:
+    vm_network_interfaces:
+      - name: "{{ vm_network_interfaces[0].name }}"
+        binding:
+          name: l2bridge
+  when:
+    - >-
+      'k8s.ovn.org/primary-user-defined-network' in
+      (target_namespace_info.resources[0].metadata.labels | default({}))
+    - vm_network_interfaces[0].masquerade is defined
+
 - name: Log namespace selection
   ansible.builtin.debug:
     msg: "VM will be created in namespace: {{ compute_instance_target_namespace }}"
