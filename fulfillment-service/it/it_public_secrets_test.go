@@ -28,7 +28,7 @@ import (
 	publicv1 "github.com/osac-project/osac/proto/gen/osac/public/v1"
 )
 
-var _ = Describe("Public secrets", Ordered, Label("secrets", "vault"), func() {
+var _ = Describe("Public secrets", Ordered, Label("secrets", "vault", "area:core"), func() {
 	Describe("CRUD lifecycle", Ordered, func() {
 		var (
 			conn          *grpc.ClientConn
